@@ -1,0 +1,17 @@
+name: Tracefox scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  tracefox:
+    uses: tracefox-io/scan-workflow/.github/workflows/scan.yml@b8b4fe1f024713ee58b9c9c3f9672318b29444e6
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      portal-url: https://portal-staging.tracefox.io
