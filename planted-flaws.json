@@ -1,0 +1,10 @@
+{
+  "gate": "fail",
+  "findings": [
+    { "file": "app/settings.py", "tool": "gitleaks", "rule": "github-pat", "severity": "critical" },
+    { "file": "app/run.py", "tool": "semgrep", "rule": "python_exec_rule-subprocess-popen-shell-true", "severity": "high" },
+    { "file": "requirements.txt", "tool": "trivy", "rule": "CVE-2020-14343", "severity": "critical" },
+    { "file": "Dockerfile", "tool": "trivy", "rule": "DS-0002", "severity": "high" },
+    { "file": "infra/main.tf", "tool": "trivy", "rule": "AWS-0107", "severity": "high" }
+  ]
+}

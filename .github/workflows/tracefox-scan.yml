@@ -4,14 +4,21 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by the portal's live rehearsal, which gives the address of the client it has just made.
+  workflow_dispatch:
+    inputs:
+      portal-url:
+        description: The portal address to send this scan to
+        type: string
+        required: true
 
 permissions: {}
 
 jobs:
   tracefox:
-    uses: tracefox-io/scan-workflow/.github/workflows/scan.yml@b8b4fe1f024713ee58b9c9c3f9672318b29444e6
+    uses: tracefox-io/scan-workflow/.github/workflows/scan.yml@1ef280b4eea8147cd934c20e4e9ef87dcdda809c
     permissions:
       contents: read
       id-token: write
     with:
-      portal-url: https://kens-macbook-pro.tail4a6c8d.ts.net
+      portal-url: ${{ inputs.portal-url || 'https://kens-macbook-pro.tail4a6c8d.ts.net' }}
