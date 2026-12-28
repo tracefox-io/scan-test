@@ -3,7 +3,7 @@ name: Tracefox scan
 on:
   pull_request:
   push:
-    branches: [main, first-scan]
+    branches: [main]
 
 permissions: {}
 
