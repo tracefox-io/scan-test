@@ -21,4 +21,4 @@ jobs:
       contents: read
       id-token: write
     with:
-      portal-url: ${{ inputs.portal-url || 'https://kens-macbook-pro.tail4a6c8d.ts.net' }}
+      portal-url: ${{ inputs.portal-url || 'https://portal-staging.tracefox.io' }}
